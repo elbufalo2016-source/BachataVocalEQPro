@@ -1,0 +1,25 @@
+name: Compilar VST3
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  windows:
+    runs-on: windows-2022
+    steps:
+      - uses: actions/checkout@v6
+
+      - name: Configurar
+        run: cmake -B build -A x64
+
+      - name: Compilar
+        run: cmake --build build --config Release --parallel
+
+      - name: Guardar el plugin
+        uses: actions/upload-artifact@v6
+        with:
+          name: BachataVocalEQPro-Windows
+          path: build/**/*.vst3/**
+          if-no-files-found: error
